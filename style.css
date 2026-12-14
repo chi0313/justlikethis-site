@@ -98,3 +98,9 @@ footer a { color: var(--muted); }
 [data-lang] { display: none; }
 [data-lang].on { display: revert; }
 span[data-lang].on { display: inline; }
+
+/* Japanese has no spaces to break at: keep each title line whole and scale it with the screen instead. */
+html:lang(ja) h1 { white-space: nowrap; font-size: clamp(26px, 7.2vw, 52px); }
+@media (max-width: 560px) {
+  html:lang(ja) .masthead { flex-direction: column-reverse; align-items: flex-start; }
+}

@@ -1,6 +1,6 @@
-// Two languages for now: 繁體中文 and English. Order: ?lang=, then the visitor's earlier choice, then the browser.
+// Five languages, like the app: 繁體中文, English, 日本語, 한국어, Español. Order: ?lang=, then the visitor's earlier choice, then the browser.
 (function () {
-  var all = ['zh-Hant', 'en'];
+  var all = ['zh-Hant', 'en', 'ja', 'ko', 'es'];
   var labels = { 'zh-Hant': '繁體中文', en: 'English', ja: '日本語', ko: '한국어', es: 'Español' };
   function detect() {
     var q = new URLSearchParams(location.search).get('lang');
@@ -10,7 +10,7 @@
     for (var i = 0; i < list.length; i++) {
       var l = (list[i] || '').toLowerCase().slice(0, 2);
       if (l === 'zh') return 'zh-Hant';
-      if (l === 'en') return l;
+      if (l === 'en' || l === 'ja' || l === 'ko' || l === 'es') return l;
     }
     return 'en';
   }
