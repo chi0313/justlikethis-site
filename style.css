@@ -1,0 +1,100 @@
+/* 「你就給我這樣拍！」 — Crayon Editorial, same palette as the app (JustLikeThis/DesignSystem/Theme.swift). */
+:root {
+  --cream: #FBF3E8; --paper: #FFFAF3; --ink: #4F3424; --muted: #76655A; --rule: #E2D5C3;
+  --sand: #EFE4D3; --tomato: #C9432F; --crayon: #EC4F29; --red-text: #B23A27; --green: #4A8530;
+  --font: ui-rounded, -apple-system, "SF Pro Rounded", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --cream: #161412; --paper: #221E1A; --ink: #F4ECE0; --muted: #B5A899; --rule: #3A332D;
+          --sand: #2B2621; --crayon: #F2603C; --red-text: #F28A6E; --green: #8DC86A; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); font-family: var(--font); line-height: 1.65; font-size: 17px;
+  /* The app's paper texture, softened: in the app it sits at low opacity under the page colour. */
+  background: linear-gradient(rgba(251,243,232,.82), rgba(251,243,232,.82)), var(--cream) url(img/paper.png) repeat;
+  background-size: auto, 240px;
+}
+@media (prefers-color-scheme: dark) { body { background-image: none; } }
+.wrap { max-width: 720px; margin: 0 auto; padding: 24px 24px 64px; }
+a { color: var(--red-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 800; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.langs select {
+  font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--paper);
+  border: 1.5px solid var(--ink); border-radius: 10px; padding: 5px 28px 5px 12px; cursor: pointer;
+  -webkit-appearance: none; appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: right 13px center, right 8px center; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.brand { min-width: 0; }
+.brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Masthead */
+.masthead { display: flex; align-items: flex-end; gap: 16px; margin: 40px 0 8px; }
+.masthead .text { flex: 1; min-width: 0; }
+.kicker { color: var(--red-text); font-size: 13px; font-weight: 700; letter-spacing: .06em; margin: 0 0 4px; }
+h1 { font-size: clamp(38px, 9vw, 58px); line-height: 1.12; font-weight: 900; margin: 0; letter-spacing: -.01em; }
+.wave {
+  display: block; width: 130px; height: 23px; margin: 6px 0 10px; background: var(--crayon);
+  -webkit-mask: url(img/wave.png) left center / contain no-repeat; mask: url(img/wave.png) left center / contain no-repeat;
+}
+.dek { color: var(--muted); font-size: 18px; margin: 0; }
+.art { width: 132px; height: 132px; object-fit: contain; flex: none; }
+@media (max-width: 480px) { .art { width: 96px; height: 96px; } }
+
+/* Sections: numbered headers on hairlines, like the app's Settings and place pages */
+section { border-top: 1.5px solid var(--ink); margin-top: 40px; padding-top: 14px; }
+h2 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; margin: 0 0 8px; font-weight: 800; }
+h2 .no { color: var(--red-text); font-weight: 800; font-variant-numeric: tabular-nums; }
+h3 { font-size: 17px; margin: 18px 0 2px; font-weight: 800; }
+p, li { margin: 6px 0; }
+ul { padding-left: 1.2em; }
+li::marker { color: var(--crayon); }
+.muted { color: var(--muted); font-size: 15px; }
+
+/* FAQ rows */
+details { border-bottom: 1px solid var(--rule); padding: 12px 0; }
+details:last-child { border-bottom: none; }
+summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "↗"; color: var(--muted); transform: rotate(45deg); transition: transform .2s; flex: none; }
+details[open] summary::after { transform: rotate(135deg); color: var(--crayon); }
+details p { color: var(--ink); opacity: .9; }
+
+/* Small facts table (privacy) */
+.facts { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 15px; }
+.facts th, .facts td { text-align: left; vertical-align: top; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--rule); }
+.facts th { font-weight: 800; width: 34%; }
+.pill { display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px; border-radius: 99px; background: var(--sand); color: var(--muted); }
+.pill.ok { color: var(--green); background: color-mix(in srgb, var(--green) 16%, transparent); }
+
+/* Contact card */
+.contact { background: var(--paper); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin-top: 12px; }
+.contact .mail { font-size: 20px; font-weight: 800; }
+.button {
+  display: inline-flex; align-items: center; gap: 8px; background: var(--tomato); color: #fff; text-decoration: none;
+  font-weight: 800; padding: 12px 22px; border-radius: 99px; margin-top: 10px;
+}
+
+/* Index links (like the app's home index) */
+.index { margin-top: 32px; border-top: 1.5px solid var(--ink); }
+.index a { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; }
+.index b { font-size: 20px; display: block; }
+.index span.d { color: var(--muted); font-size: 15px; }
+.index .arrow { color: var(--crayon); font-size: 22px; }
+
+.steps { display: flex; justify-content: center; gap: 14px; font-weight: 700; margin: 8px 0 0; flex-wrap: wrap; }
+.steps i { color: var(--crayon); font-style: normal; }
+.hero-art { display: block; width: min(320px, 80%); margin: 32px auto 8px; border-radius: 20px; }
+.art { border-radius: 16px; }
+
+footer { margin-top: 56px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--rule); padding-top: 14px; }
+footer a { color: var(--muted); }
+
+[data-lang] { display: none; }
+[data-lang].on { display: revert; }
+span[data-lang].on { display: inline; }
